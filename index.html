@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>¡Qué bonito! — Actividades 🎮</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600;700;800;900&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="hero">
+  <div class="blob blob1"></div><div class="blob blob2"></div><div class="blob blob3"></div>
+  <div class="star-field" id="starField"></div>
+  <div class="char-left">👗</div><div class="char-right">🛍️</div>
+  <div class="hero-inner">
+    <div class="hero-badge">🎮 Actividades interactivas</div>
+    <h1><span class="hl-p">¡Qué</span> <span class="hl-o">bonito!</span></h1>
+    <p class="hero-desc">Unidad 5 · ¡Completa los 5 retos y gana estrellas! ⭐</p>
+    <div class="hero-pills">
+      <div class="hero-pill hp-p">🏷️ Artículos y ropa</div>
+      <div class="hero-pill hp-o">👆 Demostrativos</div>
+      <div class="hero-pill hp-g">⭐ Ser vs. Estar</div>
+    </div>
+  </div>
+</div>
+
+<div class="progress-strip">
+  <span class="prog-label">🚀 Progreso</span>
+  <div class="prog-track"><div class="prog-fill" id="progFill"></div></div>
+  <div class="score-gem">⭐ <span id="scoreEl">0</span> pts</div>
+  <button class="btn-reset" onclick="clearSavedState()">🗑️ Borrar guardado</button>
+</div>
+
+<div class="main">
+
+  <!-- ACT 1: CLASIFICAR ARTÍCULOS -->
+  <div class="act">
+    <div class="act-stripe p"></div>
+    <div class="act-head"><div class="act-num p">1</div><div><div class="act-title">🏷️ ¿Un, una, unos o unas?</div><div class="act-sub">Clasifica cada prenda con su artículo correcto</div></div></div>
+    <div class="act-body">
+      <div class="hint-box"><span class="hi">💡</span><span><b>un</b> (masc. sing.) · <b>una</b> (fem. sing.) · <b>unos</b> (masc. plur.) · <b>unas</b> (fem. plur.)</span></div>
+      <div class="pool" id="pool1"></div>
+      <div class="zones-grid a1-grid">
+        <div class="zone p"><div class="zone-label">🔵 un</div><div id="drop_un"></div></div>
+        <div class="zone o"><div class="zone-label">🔴 una</div><div id="drop_una"></div></div>
+        <div class="zone sky"><div class="zone-label">🔷 unos</div><div id="drop_unos"></div></div>
+        <div class="zone g"><div class="zone-label">🟢 unas</div><div id="drop_unas"></div></div>
+      </div>
+      <div class="btn-row">
+        <button class="btn-check p" id="chk1" onclick="checkA1()">✅ Revisar</button>
+        <button class="btn-reset" onclick="resetA1()">🔄 Reiniciar</button>
+      </div>
+      <div class="fb" id="fb1"></div>
+    </div>
+  </div>
+
+  <!-- ACT 2: DEMOSTRATIVOS -->
+  <div class="act">
+    <div class="act-stripe o"></div>
+    <div class="act-head"><div class="act-num o">2</div><div><div class="act-title">👆 Este, esta, ese o esa</div><div class="act-sub">Elige el demostrativo correcto</div></div></div>
+    <div class="act-body" id="a2body"></div>
+  </div>
+
+  <!-- ACT 3: SER VS ESTAR -->
+  <div class="act">
+    <div class="act-stripe g"></div>
+    <div class="act-head"><div class="act-num g">3</div><div><div class="act-title">⭐ Ser o estar</div><div class="act-sub">Elige el verbo correcto en el texto sobre Elena y Sofía</div></div></div>
+    <div class="act-body">
+      <div class="para-box" id="paraBox"></div>
+      <div class="btn-row">
+        <button class="btn-check g" id="chk3" onclick="checkA3()">✅ Revisar</button>
+        <button class="btn-reset" onclick="resetA3()">🔄 Reiniciar</button>
+      </div>
+      <div class="fb" id="fb3"></div>
+    </div>
+  </div>
+
+  <!-- ACT 4: EN LA TIENDA -->
+  <div class="act">
+    <div class="act-stripe s"></div>
+    <div class="act-head"><div class="act-num s">4</div><div><div class="act-title">🏪 En la tienda</div><div class="act-sub">Completa los diálogos con la opción correcta</div></div></div>
+    <div class="act-body" id="a4body"></div>
+  </div>
+
+  <!-- ACT 5: ENCUENTRA EL ERROR -->
+  <div class="act">
+    <div class="act-stripe r"></div>
+    <div class="act-head"><div class="act-num r">5</div><div><div class="act-title">🔎 ¡Encuentra el error!</div><div class="act-sub">Toca la palabra incorrecta en cada oración</div></div></div>
+    <div class="act-body" id="a5body"></div>
+  </div>
+
+  <div class="celeb" id="celeb">
+    <div class="celeb-inner">
+      <div class="celeb-em">🏆</div>
+      <div class="celeb-conf">🎊 🛍️ 👗 ⭐ 🎊</div>
+      <h2>¡Lo lograste!</h2>
+      <p>Completaste todas las actividades de la Unidad 5.<br>¡Eres un experto en la moda española!</p>
+      <div class="final-score">🌟 Puntaje final: <span id="finalScore">0</span> puntos</div>
+    </div>
+  </div>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
